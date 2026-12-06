@@ -1,0 +1,21 @@
+# Upstream AOSP clone & local toolchains
+aosp-latinime/
+android-sdk/
+tools/
+
+# Gradle / Android build outputs
+.gradle/
+local.properties
+app/build/
+app/.cxx/
+out/
+
+# Binaries and signing material
+*.apk
+*.apk.idsig
+*.aab
+*.jks
+*.keystore
+*.pk8
+*.pem
+*.crt
