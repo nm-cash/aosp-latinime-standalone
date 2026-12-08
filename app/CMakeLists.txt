@@ -108,4 +108,5 @@ target_compile_options(jni_latinime PRIVATE
 )
 
 find_library(log-lib log)
+target_link_options(jni_latinime PRIVATE "-Wl,-z,max-page-size=16384")
 target_link_libraries(jni_latinime ${log-lib})

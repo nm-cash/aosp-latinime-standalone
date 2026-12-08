@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Standalone builder for pure Google AOSP LatinIME (android12-release).
+# Standalone builder for pure Google AOSP LatinIME (android17-qpr2-release).
 # Clones upstream source untouched and compiles a universal arm64-v8a + armeabi-v7a APK.
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-AOSP_BRANCH="${AOSP_BRANCH:-android12-release}"
+AOSP_BRANCH="${AOSP_BRANCH:-android17-qpr2-release}"
 AOSP_URL="https://android.googlesource.com/platform/packages/inputmethods/LatinIME"
 SIGN_KEY=""
 SIGN_CERT=""
-OUT_NAME="${OUT_NAME:-LatinIME-aosp12.apk}"
+OUT_NAME="${OUT_NAME:-LatinIME-aosp17.apk}"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -18,7 +18,7 @@ while [[ $# -gt 0 ]]; do
         --cert)   SIGN_CERT="$2"; shift 2 ;;
         --out)    OUT_NAME="$2"; shift 2 ;;
         -h|--help)
-            echo "Usage: $0 [--branch android12-release] [--key sign.pk8 --cert sign.crt] [--out LatinIME-aosp12.apk]"
+            echo "Usage: $0 [--branch android17-qpr2-release] [--key sign.pk8 --cert sign.crt] [--out LatinIME-aosp17.apk]"
             exit 0
             ;;
         *) echo "Unknown option: $1" >&2; exit 1 ;;
